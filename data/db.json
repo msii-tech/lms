@@ -6,8 +6,8 @@
    "u": "admin",
    "r": "admin",
    "on": 1,
-   "sl": "cd78b551581d2ff4",
-   "h": "d47b8a626ec2b5e478914aa49b4ba7ec4bd4d46133cbb954893cba8a92097a7f"
+   "sl": "190065a61791bb58",
+   "h": "172677e0f4879c4df257ec015ad7b535c0bf267f4520ee0b9b14c955b40bed4d"
   },
   {
    "id": 2,
@@ -15,28 +15,18 @@
    "u": "guru",
    "r": "guru",
    "on": 1,
-   "sl": "2d40a1b4947622a5",
-   "h": "7abd681bdcaaca87926422bd46f8d32f115f7b9f733bdcf37354e5eb969e9ed2"
+   "sl": "fc98886a6280b36b",
+   "h": "ab11fff5cf06e6798cfa66e24e51e7372812024396e78e6e3414f92bb297c334"
   },
   {
    "id": 3,
    "n": "Raka Pratama",
    "u": "siswa",
    "r": "siswa",
-   "on": 0,
-   "k": "X-A",
-   "sl": "bfa94cd065b83ac8",
-   "h": "41096772e353e621659f97f9c86fa05dbdc9fbf1afd41fecf2ddbc78260593d1"
-  },
-  {
-   "id": 179708281519389,
-   "n": "siswa KING ",
-   "u": "siswaking",
-   "r": "siswa",
    "on": 1,
-   "k": "",
-   "sl": "39cc9c1e7c13ed9a",
-   "h": "59fe224d2d3d9c4b8bbc475aa2c2b94a4eca89039dd3fd00b33f3c9205340518"
+   "sl": "cc465bb935151a7f",
+   "h": "115056b1528f9dbddd210bcf9cbd0a4a5a8ce4f531dffbf414d145f61366d4d7",
+   "k": "X-A"
   }
  ],
  "kelas": [
@@ -49,41 +39,22 @@
    "id": 2,
    "n": "X-B",
    "mp": "Matematika"
-  },
-  {
-   "id": 179708384972852,
-   "n": "X RPL",
-   "mp": "DDPK"
   }
  ],
  "materi": [
   {
-   "id": 179708266662836,
-   "t": "CONTOH GAMBAR LOGO",
-   "ty": "visual",
+   "id": 1,
+   "t": "Pengenalan Jaringan Komputer",
+   "ty": "bacaan",
    "mp": "Informatika",
-   "b": "INI GAMBAR LOGO SMK BISA",
-   "f": {
-    "id": "f1797082664089qahd",
-    "n": "smk.png",
-    "t": "image/png",
-    "s": 172049,
-    "p": "uploads/f1797082664089qahd-smk.png"
-   }
+   "b": "Jaringan komputer adalah kumpulan perangkat yang saling terhubung untuk berbagi data dan sumber daya. Contoh: LAN, MAN, WAN."
   },
   {
-   "id": 179708394114547,
-   "t": "MODUL DDPK X RPL",
-   "ty": "pdf",
+   "id": 2,
+   "t": "Video: Cara Kerja Internet",
+   "ty": "video",
    "mp": "Informatika",
-   "b": "MODUL DDPK X RPL",
-   "f": {
-    "id": "f17970839055534g10",
-    "n": "Dasar-Pengembangan-Perangkat-Lunak-dan-Gim-BS-KLS-X.pdf",
-    "t": "application/pdf",
-    "s": 19703994,
-    "p": "uploads/f17970839055534g10-Dasar-Pengembangan-Perangkat-Lunak-dan-Gim-BS-KLS-X.pdf"
-   }
+   "b": "Simulasi video pembelajaran tentang perjalanan paket data."
   }
  ],
  "kuis": [
@@ -110,18 +81,6 @@
      "a": 1
     }
    ]
-  },
-  {
-   "id": 179708363515557,
-   "t": "LATIHAN BERHITUNG",
-   "q": [],
-   "f": {
-    "id": "f1797083630936c6eh",
-    "n": "ATP ERFIN DDPK.docx",
-    "t": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "s": 46679,
-    "p": "uploads/f1797083630936c6eh-ATP_ERFIN_DDPK.docx"
-   }
   }
  ],
  "tugas": [
@@ -132,35 +91,13 @@
   }
  ],
  "sub": [],
- "nilai": [
-  {
-   "u": 179708281519389,
-   "t": "Kuis Dasar Jaringan",
-   "v": 100,
-   "d": 1797082853321
-  }
- ],
- "done": [
-  {
-   "u": 179708281519389,
-   "k": "k1"
-  }
- ],
+ "nilai": [],
+ "done": [],
  "chat": [
   {
    "u": "Bu Sari (Guru)",
    "t": "Selamat datang di grup modul! Silakan bertanya di sini.",
    "d": 1
-  },
-  {
-   "u": "siswa KING ",
-   "t": "Bu aku sudah mengerjakan apakah sudah di nilai ?",
-   "d": 1797082878008
-  },
-  {
-   "u": "Bu Sari (Guru)",
-   "t": "oh ya sudah KING, lihat di nilai ya",
-   "d": 1797082909378
   }
  ]
 }
