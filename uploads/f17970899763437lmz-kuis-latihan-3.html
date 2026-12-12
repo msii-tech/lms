@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Interaktif — MSII TECH</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.a-slide{animation:slideIn .45s cubic-bezier(.2,.8,.2,1) both}
+.a-up{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+.a-shake{animation:shake .45s}
+.a-pop{animation:pop .4s}
+.blob{animation:drift 14s ease-in-out infinite}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;z-index:50;pointer-events:none}
+.ring{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);box-shadow:0 25px 60px -20px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+<!-- dekorasi latar -->
+<div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+  <div class="blob absolute -top-32 -left-24 h-96 w-96 rounded-full bg-indigo-600/40 blur-3xl"></div>
+  <div class="blob absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-fuchsia-600/25 blur-3xl" style="animation-delay:-5s"></div>
+  <div class="blob absolute -bottom-32 left-1/4 h-96 w-96 rounded-full bg-sky-500/25 blur-3xl" style="animation-delay:-9s"></div>
+</div>
+
+<main class="relative z-10 mx-auto max-w-3xl px-4 py-8 sm:py-14">
+
+  <!-- ================= HALAMAN AWAL ================= -->
+  <section id="s-start" class="a-up">
+    <div class="mb-8 text-center">
+      <div class="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-indigo-200">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span> MSII TECH · Media Pembelajaran Interaktif
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <span class="bg-gradient-to-r from-indigo-300 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">Kuis Interaktif</span>
+      </h1>
+      <p id="sub" class="mx-auto mt-3 max-w-xl text-slate-300">Unggah soal dalam format <b class="text-white">.csv</b>, jawab, dan dapatkan nilai serta pembahasan secara langsung.</p>
+    </div>
+
+    <div class="glass rounded-3xl p-5 sm:p-8">
+      <label id="drop" for="file" class="group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] px-6 py-10 text-center transition hover:border-indigo-400/70 hover:bg-indigo-500/10">
+        <div class="mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-3xl shadow-lg shadow-indigo-500/30 transition group-hover:scale-110">📄</div>
+        <p class="text-lg font-bold">Seret &amp; lepas file CSV di sini</p>
+        <p class="mt-1 text-sm text-slate-400">atau <span class="font-semibold text-indigo-300 underline underline-offset-4">klik untuk memilih file</span></p>
+        <p class="mt-3 text-xs text-slate-500">Hanya file <code class="rounded bg-white/10 px-1.5 py-0.5">.csv</code></p>
+        <input id="file" type="file" accept=".csv,text/csv" class="sr-only">
+      </label>
+
+      <div id="err" hidden role="alert" class="a-up mt-4 rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm text-rose-200"></div>
+
+      <div id="loaded" hidden class="a-up mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">File berhasil dimuat</p>
+            <p id="l-name" class="mt-0.5 break-all font-bold"></p>
+            <p id="l-sum" class="mt-1 text-sm text-slate-300"></p>
+            <div id="l-cats" class="mt-3 flex flex-wrap gap-2"></div>
+          </div>
+          <button id="btn-start" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-6 py-3 font-bold text-slate-900 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:shadow-emerald-500/50 active:scale-95">Mulai Kuis →</button>
+        </div>
+        <details id="warn" hidden class="mt-3 text-sm text-amber-200">
+          <summary class="cursor-pointer font-semibold"></summary>
+          <ul id="warn-list" class="mt-2 list-disc space-y-1 pl-5 text-amber-100/90"></ul>
+        </details>
+      </div>
+
+      <div id="tpl-row" class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button id="btn-tpl" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-5 py-3 font-semibold transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-95">⬇ Download Template CSV</button>
+        <p class="text-center text-xs text-slate-400 sm:text-right">Template berisi contoh soal Pilihan Ganda &amp; Isian Singkat.</p>
+      </div>
+    </div>
+
+    <details id="guide" class="glass mt-5 rounded-2xl p-5 text-sm text-slate-300">
+      <summary class="cursor-pointer font-bold text-white">📋 Panduan format kolom CSV</summary>
+      <p class="mt-3 break-all rounded-lg bg-black/30 p-3 font-mono text-xs text-indigo-200">kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan</p>
+      <div class="mt-3 overflow-x-auto"><table class="w-full min-w-[480px] text-left text-xs">
+        <tr class="text-slate-400"><th class="py-1 pr-3">Kolom</th><th class="py-1 pr-3">Isi</th><th class="py-1">Contoh</th></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">kategori</td><td class="pr-3">Kelompok soal (bebas). Kosong = "Umum".</td><td><code>Jaringan</code></td></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">tipe</td><td class="pr-3"><code>pilgan</code> atau <code>isian</code></td><td><code>pilgan</code></td></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">pertanyaan</td><td class="pr-3">Teks soal. Beri tanda kutip <code>"..."</code> jika ada koma.</td><td><code>"Apa itu LAN, MAN, dan WAN?"</code></td></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">opsi_a … opsi_d</td><td class="pr-3">Pilihan jawaban. Hanya untuk <code>pilgan</code> (min. 2 terisi).</td><td><code>Router</code></td></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">kunci</td><td class="pr-3"><code>pilgan</code>: huruf <code>A/B/C/D</code> (atau teks opsi yang sama persis). <code>isian</code>: teks jawaban; alternatif dipisah <code>|</code>.</td><td><code>B</code> · <code>html|HTML5</code></td></tr>
+        <tr class="border-t border-white/10 align-top"><td class="py-2 pr-3 font-bold text-white">pembahasan</td><td class="pr-3">Penjelasan singkat setelah soal dijawab.</td><td><code>Router meneruskan paket…</code></td></tr>
+      </table></div>
+      <ul class="mt-3 list-disc space-y-1 pl-5">
+        <li>Baris yang diawali tanda <code>#</code> dianggap catatan dan diabaikan.</li>
+        <li>Pemisah titik koma (<code>;</code>) dari Excel terbaca otomatis. File lama dengan kolom <code>jawaban_benar</code> tanpa <code>kategori</code> tetap bisa dipakai.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= HALAMAN KUIS ================= -->
+  <section id="s-quiz" hidden>
+    <div class="glass overflow-hidden rounded-3xl">
+      <div class="h-2 w-full bg-white/10"><div id="bar" class="h-full w-0 rounded-r-full bg-gradient-to-r from-indigo-400 via-sky-400 to-emerald-400 transition-all duration-700 ease-out"></div></div>
+      <div class="flex items-center justify-between gap-3 px-5 pt-5 sm:px-8">
+        <div>
+          <p id="q-count" class="text-sm font-bold text-indigo-200"></p>
+          <p id="q-pct" class="text-xs text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <span class="rounded-full bg-emerald-500/15 px-3 py-1 font-semibold text-emerald-300">✔ <span id="sc-ok">0</span></span>
+          <span class="rounded-full bg-rose-500/15 px-3 py-1 font-semibold text-rose-300">✖ <span id="sc-no">0</span></span>
+          <span id="sc-box" class="rounded-full bg-indigo-500/20 px-3 py-1 font-bold text-indigo-100">⭐ Skor <span id="sc">0</span></span>
+        </div>
+      </div>
+      <div id="qbody" class="px-5 pb-6 pt-4 sm:px-8 sm:pb-8"></div>
+    </div>
+    <button id="btn-quit" class="mx-auto mt-4 block text-xs text-slate-400 underline underline-offset-4 hover:text-slate-200">Keluar dari kuis</button>
+  </section>
+
+  <!-- ================= HALAMAN HASIL ================= -->
+  <section id="s-result" hidden>
+    <div class="glass a-up rounded-3xl p-6 text-center sm:p-10">
+      <p class="text-sm font-semibold uppercase tracking-widest text-indigo-300">Hasil Akhir</p>
+      <div class="relative mx-auto my-6 h-48 w-48">
+        <svg viewBox="0 0 120 120" class="h-full w-full -rotate-90">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
+          <circle id="ring" class="ring" cx="60" cy="60" r="54" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="r-score" class="text-5xl font-extrabold">0</span>
+          <span class="text-xs text-slate-400">dari 100</span>
+        </div>
+      </div>
+      <div id="r-badge" class="mx-auto inline-block rounded-full px-5 py-1.5 text-sm font-bold"></div>
+      <h2 id="r-title" class="mt-3 text-2xl font-extrabold"></h2>
+      <p id="r-pct" class="mt-1 text-slate-300"></p>
+      <div class="mt-6 grid grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-emerald-500/10 p-4"><p id="r-ok" class="text-3xl font-extrabold text-emerald-300">0</p><p class="text-xs text-slate-400">Benar</p></div>
+        <div class="rounded-2xl bg-rose-500/10 p-4"><p id="r-no" class="text-3xl font-extrabold text-rose-300">0</p><p class="text-xs text-slate-400">Salah</p></div>
+        <div class="rounded-2xl bg-indigo-500/10 p-4"><p id="r-all" class="text-3xl font-extrabold text-indigo-200">0</p><p class="text-xs text-slate-400">Total Soal</p></div>
+      </div>
+      <div id="r-cats" class="mt-7 text-left"></div>
+      <p id="r-save" class="mt-6 text-sm text-slate-400" role="status"></p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <button id="btn-retry" class="rounded-xl bg-gradient-to-r from-indigo-500 to-sky-500 px-7 py-3 font-bold shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 active:scale-95">🔁 Ulangi Kuis</button>
+        <button id="btn-new" class="rounded-xl border border-white/15 bg-white/10 px-7 py-3 font-bold transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-95">📂 Upload CSV Baru</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="mt-10 text-center text-xs text-slate-500">© MSII TECH For Edu</p>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRELOAD={"t":"LATIHAN 3","n":"template-kuis.csv","csv":"kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan\r\n# PETUNJUK: baris berawalan tanda # adalah catatan dan akan diabaikan (boleh dihapus). Baris 1 (header) jangan diubah.,,,,,,,,\r\n\"# kategori = kelompok soal (bebas, mis. Jaringan). tipe = pilgan atau isian.\",,,,,,,,\r\n\"# pilgan: isi opsi_a sampai opsi_d, kunci = huruf A/B/C/D. isian: kosongkan opsi, kunci = jawaban (alternatif dipisah tanda |).\",,,,,,,,\r\nJaringan,pilgan,\"Perangkat yang menghubungkan beberapa jaringan berbeda, misalnya LAN dan internet, disebut...\",Switch,Router,Hub,Repeater,B,Router meneruskan paket data antar jaringan berdasarkan alamat IP.\r\nJaringan,pilgan,Topologi jaringan yang memakai satu titik pusat adalah...,Bus,Ring,Star,Mesh,C,\"Pada topologi Star, semua perangkat terhubung ke satu pusat (switch/hub).\"\r\nJaringan,isian,\"Protokol untuk mengirim email, disingkat 4 huruf, adalah...\",,,,,SMTP,SMTP (Simple Mail Transfer Protocol) dipakai untuk mengirim email antar server.\r\nPerangkat Keras,pilgan,Manakah yang termasuk perangkat output?,Keyboard,Monitor,Mouse,Scanner,B,\"Monitor menampilkan hasil pengolahan data, sehingga termasuk perangkat output.\"\r\nMatematika,pilgan,Berapa hasil dari 7 + 8 x 2?,30,22,23,16,C,\"Perkalian dikerjakan lebih dulu: 8 x 2 = 16, lalu 7 + 16 = 23.\"\r\nMatematika,isian,Hasil dari 12 x 12 adalah...,,,,,144,12 x 12 = 144.\r\nWeb,isian,Bahasa markup untuk membuat struktur halaman web disingkat...,,,,,HTML|HTML5,HTML (HyperText Markup Language) dipakai untuk menyusun struktur halaman web."}; // diisi otomatis oleh aplikasi MSII TECH (paket soal dari guru)
+const KKM=70; // batas kelulusan (%)
+/*PARSE-START*/
+const COLS=['kategori','tipe','pertanyaan','opsi_a','opsi_b','opsi_c','opsi_d','kunci','pembahasan'];
+const ALIAS={kategori:['kategori','kategori_soal'],tipe:['tipe','jenis'],pertanyaan:['pertanyaan','soal'],opsi_a:['opsi_a','pilihan_a'],opsi_b:['opsi_b','pilihan_b'],opsi_c:['opsi_c','pilihan_c'],opsi_d:['opsi_d','pilihan_d'],kunci:['kunci','jawaban_benar','kunci_jawaban','jawaban'],pembahasan:['pembahasan','penjelasan']};
+const norm=s=>String(s??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('id');
+const TIPE=t=>{t=String(t).toLowerCase().replace(/[\s_-]+/g,'');return /^(pilgan|pg|pilihanganda)$/.test(t)?'pilgan':/^(isian|isiansingkat|jawabanlangsung)$/.test(t)?'isian':''};
+
+// Parser CSV standar (RFC 4180): mendukung "..." , "" (kutip ganda), koma & baris baru di dalam kutip
+function parseCSV(text,d){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){f+='"';i++} else q=false }
+      else f+=c;
+    }else if(c==='"'&&f===''){q=true}
+    else if(c===d){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(f);rows.push(row);row=[];f='' }
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function loadQuestions(raw){
+  const text=raw.replace(/^\uFEFF/,'');
+  const head=text.split(/\r?\n/)[0]||'';
+  const d=(head.match(/;/g)||[]).length>(head.match(/,/g)||[]).length?';':',';
+  const rows=parseCSV(text,d);
+  if(!rows.length)return{error:'File kosong.'};
+  const hdr=rows[0].map(h=>h.trim().toLowerCase());
+  const ix={};
+  for(const k in ALIAS){const j=ALIAS[k].map(a=>hdr.indexOf(a)).find(v=>v>=0);if(j!==undefined)ix[k]=j}
+  const miss=['tipe','pertanyaan','kunci'].filter(k=>ix[k]===undefined);
+  if(miss.length)return{error:'Kolom header tidak lengkap. Kolom wajib yang hilang: '+miss.join(', ')+'. Gunakan Template CSV.'};
+  const qs=[],warn=[];
+  rows.slice(1).forEach((r,n)=>{
+    const no=n+2;
+    if(r.every(x=>!String(x).trim())||String(r[0]).trim().startsWith('#'))return;
+    const g=c=>ix[c]===undefined?'':(r[ix[c]]??'').trim();
+    const tipe=TIPE(g('tipe')),tanya=g('pertanyaan'),jaw=g('kunci'),bahas=g('pembahasan'),cat=g('kategori')||'Umum';
+    if(!tanya)return warn.push(`Baris ${no}: pertanyaan kosong, dilewati.`);
+    if(tipe==='pilgan'){
+      const opts=['a','b','c','d'].map(l=>({l:l.toUpperCase(),t:g('opsi_'+l)})).filter(o=>o.t);
+      if(opts.length<2)return warn.push(`Baris ${no}: pilihan ganda butuh minimal 2 opsi, dilewati.`);
+      const m=jaw.match(/^\s*([A-Da-d1-4])\s*[.)]?\s*$/);
+      let L=m?(/\d/.test(m[1])?'ABCD'[m[1]-1]:m[1].toUpperCase()):((opts.find(o=>norm(o.t)===norm(jaw))||{}).l||'');
+      if(!L||!opts.some(o=>o.l===L))return warn.push(`Baris ${no}: kunci harus huruf A–D yang opsinya terisi (atau teks opsi yang sama persis), dilewati.`);
+      qs.push({type:'pilgan',cat,q:tanya,opts,ans:L,exp:bahas});
+    }else if(tipe==='isian'){
+      const ans=jaw.split('|').map(norm).filter(Boolean);
+      if(!ans.length)return warn.push(`Baris ${no}: kunci isian kosong, dilewati.`);
+      qs.push({type:'isian',cat,q:tanya,ans,show:jaw.split('|')[0].trim(),exp:bahas});
+    }else warn.push(`Baris ${no}: tipe "${g('tipe')}" tidak dikenal (gunakan pilgan / isian), dilewati.`);
+  });
+  if(!qs.length)return{error:'Tidak ada soal valid yang dapat dibaca.'+(warn.length?' '+warn[0]:'')};
+  return{qs,warn};
+}
+/*PARSE-END*/
+
+// ---------- Template ----------
+function makeTemplate(){
+  const q=s=>/[",\r\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+  const note=t=>[t,'','','','','','','',''];
+  const R=[COLS,
+   note('# PETUNJUK: baris berawalan tanda # adalah catatan dan akan diabaikan (boleh dihapus). Baris 1 (header) jangan diubah.'),
+   note('# kategori = kelompok soal (bebas, mis. Jaringan). tipe = pilgan atau isian.'),
+   note('# pilgan: isi opsi_a sampai opsi_d, kunci = huruf A/B/C/D. isian: kosongkan opsi, kunci = jawaban (alternatif dipisah tanda |).'),
+   ['Jaringan','pilgan','Perangkat yang menghubungkan beberapa jaringan berbeda, misalnya LAN dan internet, disebut...','Switch','Router','Hub','Repeater','B','Router meneruskan paket data antar jaringan berdasarkan alamat IP.'],
+   ['Jaringan','pilgan','Topologi jaringan yang memakai satu titik pusat adalah...','Bus','Ring','Star','Mesh','C','Pada topologi Star, semua perangkat terhubung ke satu pusat (switch/hub).'],
+   ['Jaringan','isian','Protokol untuk mengirim email, disingkat 4 huruf, adalah...','','','','','SMTP','SMTP (Simple Mail Transfer Protocol) dipakai untuk mengirim email antar server.'],
+   ['Perangkat Keras','pilgan','Manakah yang termasuk perangkat output?','Keyboard','Monitor','Mouse','Scanner','B','Monitor menampilkan hasil pengolahan data, sehingga termasuk perangkat output.'],
+   ['Matematika','pilgan','Berapa hasil dari 7 + 8 x 2?','30','22','23','16','C','Perkalian dikerjakan lebih dulu: 8 x 2 = 16, lalu 7 + 16 = 23.'],
+   ['Matematika','isian','Hasil dari 12 x 12 adalah...','','','','','144','12 x 12 = 144.'],
+   ['Web','isian','Bahasa markup untuk membuat struktur halaman web disingkat...','','','','','HTML|HTML5','HTML (HyperText Markup Language) dipakai untuk menyusun struktur halaman web.']];
+  return '\uFEFF'+R.map(r=>r.map(q).join(',')).join('\r\n');
+}
+$('#btn-tpl').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([makeTemplate()],{type:'text/csv;charset=utf-8'}));
+  a.download='template-kuis.csv';document.body.appendChild(a);a.click();a.remove();
+};
+
+// ---------- State & layar ----------
+let Q=[],idx=0,ok=0,no=0,answered=false,fileName='',res=[];
+const show=id=>['s-start','s-quiz','s-result'].forEach(s=>$('#'+s).hidden=s!==id);
+
+// ---------- Unggah ----------
+async function readFile(file){
+  $('#err').hidden=true;$('#loaded').hidden=true;
+  if(!file)return;
+  if(!/\.csv$/i.test(file.name)){return showErr('Format tidak didukung. Unggah file dengan ekstensi .csv.')}
+  let text;
+  try{
+    const buf=await file.arrayBuffer();
+    try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){text=new TextDecoder('windows-1252').decode(buf)}
+  }catch(e){return showErr('File tidak dapat dibaca.')}
+  const r=loadQuestions(text);
+  if(r.error)return showErr(r.error);
+  applyLoaded(r,file.name);
+}
+function applyLoaded(r,name){
+  Q=r.qs;fileName=name;
+  const cs={};Q.forEach(q=>cs[q.cat]=(cs[q.cat]||0)+1);
+  $('#l-cats').innerHTML=Object.entries(cs).map(([k,v])=>`<span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">🏷 ${esc(k)} · ${v}</span>`).join('');
+  const pg=Q.filter(x=>x.type==='pilgan').length;
+  $('#l-name').textContent=name;
+  $('#l-sum').textContent=`${Q.length} soal siap · ${pg} pilihan ganda · ${Q.length-pg} isian singkat`;
+  const w=$('#warn');w.hidden=!r.warn.length;
+  if(r.warn.length){w.querySelector('summary').textContent=`⚠ ${r.warn.length} baris dilewati (klik untuk melihat)`;$('#warn-list').innerHTML=r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}
+  $('#loaded').hidden=false;
+}
+function showErr(m){const e=$('#err');e.textContent='⚠ '+m;e.hidden=false}
+$('#file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
+const drop=$('#drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('border-indigo-400','bg-indigo-500/15','scale-[1.01]')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('border-indigo-400','bg-indigo-500/15','scale-[1.01]')}));
+drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+['dragover','drop'].forEach(t=>window.addEventListener(t,e=>e.preventDefault()));
+
+// ---------- Kuis ----------
+function startQuiz(){idx=0;ok=0;no=0;res=[];show('s-quiz');renderQ()}
+function updateScore(pop){
+  $('#sc-ok').textContent=ok;$('#sc-no').textContent=no;
+  $('#sc').textContent=Math.round(ok/Q.length*100);
+  const done=idx+(answered?1:0);
+  $('#bar').style.width=(done/Q.length*100)+'%';
+  $('#q-pct').textContent=`${done} dari ${Q.length} terjawab`;
+  if(pop){const b=$('#sc-box');b.classList.remove('a-pop');void b.offsetWidth;b.classList.add('a-pop')}
+}
+function renderQ(){
+  const q=Q[idx];answered=false;
+  $('#q-count').textContent=`Soal ${idx+1} dari ${Q.length}`;updateScore(false);
+  const tag=q.type==='pilgan'?['Pilihan Ganda','bg-indigo-500/20 text-indigo-200']:['Isian Singkat','bg-fuchsia-500/20 text-fuchsia-200'];
+  let h=`<div class="a-slide"><span class="inline-block rounded-full px-3 py-1 text-xs font-bold ${tag[1]}">${tag[0]}</span> <span class="inline-block rounded-full bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-200">🏷 ${esc(q.cat)}</span>
+  <h2 class="mt-3 whitespace-pre-line text-xl font-bold leading-snug sm:text-2xl">${esc(q.q)}</h2><div class="mt-6" id="ans">`;
+  if(q.type==='pilgan'){
+    h+=`<div class="grid gap-3">`+q.opts.map(o=>`<button data-l="${o.l}" class="opt group flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-indigo-400/60 hover:bg-indigo-500/10 active:scale-[.99]">
+      <span class="bdg grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 font-extrabold transition group-hover:bg-indigo-500">${o.l}</span><span class="font-medium">${esc(o.t)}</span></button>`).join('')+`</div>`;
+  }else{
+    h+=`<div class="flex flex-col gap-3 sm:flex-row"><input id="inp" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Ketik jawabanmu di sini…" class="w-full flex-1 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-lg outline-none transition placeholder:text-slate-500 focus:border-indigo-400 focus:bg-indigo-500/10 focus:ring-4 focus:ring-indigo-500/20">
+      <button id="btn-jawab" class="rounded-2xl bg-gradient-to-r from-indigo-500 to-sky-500 px-8 py-4 font-bold shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 active:scale-95">Jawab</button></div>`;
+  }
+  h+=`</div><div id="fb"></div></div>`;
+  $('#qbody').innerHTML=h;
+  if(q.type==='pilgan')document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerPG(b.dataset.l));
+  else{const i=$('#inp');i.focus({preventScroll:true});i.onkeydown=e=>{if(e.key==='Enter')answerIsian()};$('#btn-jawab').onclick=answerIsian}
+}
+function feedback(correct,q){
+  const last=idx===Q.length-1;
+  const extra=!correct?`<p class="mt-1 text-sm text-slate-200">Jawaban benar: <b class="text-emerald-300">${esc(q.type==='pilgan'?q.ans+'. '+q.opts.find(o=>o.l===q.ans).t:q.show)}</b></p>`:'';
+  $('#fb').innerHTML=`<div class="a-up mt-6 rounded-2xl border p-5 ${correct?'border-emerald-400/40 bg-emerald-500/10':'border-rose-400/40 bg-rose-500/10'}" role="status" aria-live="polite">
+    <p class="text-lg font-extrabold ${correct?'text-emerald-300':'text-rose-300'}">${correct?'🎉 Benar!':'😕 Kurang tepat'}</p>${extra}
+    ${q.exp?`<div class="mt-3 rounded-xl bg-black/25 p-3 text-sm leading-relaxed text-slate-200"><b class="text-indigo-200">💡 Pembahasan:</b> ${esc(q.exp)}</div>`:''}</div>
+    <button id="btn-next" class="a-up mt-5 w-full rounded-2xl bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-4 font-bold shadow-lg shadow-indigo-500/30 transition hover:-translate-y-0.5 active:scale-[.98]">${last?'Lihat Hasil 🏁':'Soal Berikutnya →'}</button>`;
+  const n=$('#btn-next');n.onclick=next;n.focus({preventScroll:true});n.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function finishAnswer(correct,q){answered=true;res[idx]=correct;correct?ok++:no++;updateScore(true);feedback(correct,q)}
+function answerPG(l){
+  if(answered)return;const q=Q[idx],correct=l===q.ans;
+  document.querySelectorAll('.opt').forEach(b=>{
+    const L=b.dataset.l,bd=b.querySelector('.bdg');b.disabled=true;
+    b.classList.remove('hover:-translate-y-0.5','hover:border-indigo-400/60','hover:bg-indigo-500/10','active:scale-[.99]');
+    if(L===q.ans){b.classList.add('border-emerald-400','bg-emerald-500/15');bd.className='bdg grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-500 font-extrabold text-slate-900';bd.textContent='✓'}
+    else if(L===l){b.classList.add('border-rose-400','bg-rose-500/15','a-shake');bd.className='bdg grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-500 font-extrabold';bd.textContent='✗'}
+    else b.classList.add('opacity-50');
+  });
+  finishAnswer(correct,q);
+}
+function answerIsian(){
+  if(answered)return;const i=$('#inp'),v=norm(i.value);if(!v){i.classList.add('a-shake','border-amber-400');setTimeout(()=>i.classList.remove('a-shake','border-amber-400'),500);return}
+  const q=Q[idx],correct=q.ans.includes(v);
+  i.readOnly=true;$('#btn-jawab').disabled=true;$('#btn-jawab').classList.add('opacity-40');
+  i.classList.remove('border-white/15','focus:border-indigo-400','focus:bg-indigo-500/10','focus:ring-4','focus:ring-indigo-500/20');
+  i.classList.add(...(correct?['border-emerald-400','bg-emerald-500/15']:['border-rose-400','bg-rose-500/15','a-shake']));
+  finishAnswer(correct,q);
+}
+function next(){if(idx<Q.length-1){idx++;renderQ();window.scrollTo({top:0,behavior:'smooth'})}else result()}
+document.addEventListener('keydown',e=>{
+  if($('#s-quiz').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const inInput=e.target.tagName==='INPUT';
+  if(answered&&(e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();next();return}
+  if(!answered&&!inInput&&Q[idx].type==='pilgan'){
+    const m={'1':'A','2':'B','3':'C','4':'D'},L=m[e.key]||e.key.toUpperCase();
+    if(Q[idx].opts.some(o=>o.l===L))answerPG(L);
+  }
+});
+$('#btn-quit').onclick=()=>{if(confirm('Keluar dari kuis? Progres akan hilang.'))show('s-start')};
+
+// ---------- Hasil ----------
+function result(){
+  show('s-result');window.scrollTo({top:0});
+  const pct=Math.round(ok/Q.length*100),pass=pct>=KKM;
+  $('#r-ok').textContent=ok;$('#r-no').textContent=no;$('#r-all').textContent=Q.length;
+  $('#r-pct').textContent=`Persentase: ${pct}% · Batas lulus: ${KKM}%`;
+  const b=$('#r-badge');b.textContent=pass?'✅ LULUS':'📘 BELUM LULUS';
+  b.className='mx-auto inline-block rounded-full px-5 py-1.5 text-sm font-bold '+(pass?'bg-emerald-500/20 text-emerald-300':'bg-amber-500/20 text-amber-200');
+  $('#r-title').textContent=pct>=90?'Luar biasa! Sempurna 🌟':pass?'Kerja bagus! Terus tingkatkan 👏':pct>=50?'Hampir berhasil, ayo coba lagi 💪':'Jangan menyerah, pelajari lagi 📚';
+  const ring=$('#ring');ring.style.strokeDashoffset=339.29;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ring.style.strokeDashoffset=339.29*(1-pct/100)));
+  const el=$('#r-score'),t0=performance.now();
+  (function tick(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(pct*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+  if(pass)confetti();
+  renderCats();report();
+}
+function confetti(){
+  const c=['#818cf8','#34d399','#f472b6','#fbbf24','#38bdf8'];
+  for(let i=0;i<46;i++){const s=document.createElement('i');s.className='confetti';
+    s.style.left=Math.random()*100+'vw';s.style.background=c[i%c.length];
+    s.style.animationDuration=(2.2+Math.random()*2)+'s';s.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}
+}
+function catStats(){const m={};Q.forEach((q,i)=>{const c=m[q.cat]||(m[q.cat]={n:q.cat,b:0,t:0});c.t++;if(res[i])c.b++});return Object.values(m)}
+function renderCats(){
+  const k=catStats(),box=$('#r-cats');
+  if(k.length===1&&k[0].n==='Umum'){box.innerHTML='';return}
+  box.innerHTML='<h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-400">Ringkasan per kategori</h3>'+k.map(c=>{const p=Math.round(c.b/c.t*100);
+    return `<div class="mb-3"><div class="flex justify-between text-sm"><span class="font-semibold">${esc(c.n)}</span><span class="text-slate-300">${c.b}/${c.t} · ${p}%</span></div><div class="mt-1 h-2.5 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full ${p>=KKM?'bg-emerald-400':p>=50?'bg-amber-400':'bg-rose-400'} transition-all duration-1000" style="width:0" data-w="${p}"></div></div></div>`}).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')));
+}
+// ---------- Kirim skor ke aplikasi induk (MSII TECH) ----------
+function report(){
+  const st=$('#r-save');
+  if(window.parent===window){st.textContent='Mode mandiri: skor tidak disimpan ke database.';return}
+  st.textContent='⏳ Menyimpan skor…';
+  try{parent.postMessage({msii:'quiz-result',benar:ok,salah:no,kat:catStats(),det:res.map(x=>x?1:0).join('')},'*')}catch(e){}
+  clearTimeout(report.t);report.t=setTimeout(()=>{if(st.textContent.startsWith('⏳'))st.textContent='⚠ Skor belum terkonfirmasi tersimpan.'},6000);
+}
+window.addEventListener('message',e=>{
+  const m=e.data;if(e.source!==parent||!m||m.msii!=='saved')return;
+  const st=$('#r-save');clearTimeout(report.t);
+  st.className='mt-6 text-sm font-semibold '+(m.ok?'text-emerald-300':'text-amber-300');
+  st.textContent=m.ok?'✔ Skor tersimpan ke database (db.json).':m.why==='pratinjau'?'Mode pratinjau guru: skor tidak disimpan.':m.why==='token'?'⚠ Skor belum tersimpan: token GitHub belum diisi di perangkat ini.':'⚠ Skor gagal disimpan.';
+});
+$('#btn-retry').onclick=startQuiz;
+$('#btn-new').onclick=()=>{Q=[];$('#loaded').hidden=true;$('#err').hidden=true;show('s-start')};
+$('#btn-start').onclick=startQuiz;
+// ---------- Mode paket soal siap pakai (disiapkan guru) ----------
+if(PRELOAD){
+  const r=loadQuestions(PRELOAD.csv);
+  if(r.error){showErr(r.error)}
+  else{
+    ['drop','tpl-row','guide','btn-new'].forEach(i=>$('#'+i).style.display='none');
+    $('#sub').textContent='Paket soal sudah disiapkan oleh guru. Tekan Mulai Kuis, lalu jawab setiap soal.';
+    applyLoaded(r,PRELOAD.t||PRELOAD.n||'Paket soal');
+    $('#loaded').querySelector('p').textContent='Paket soal siap';
+  }
+}
+</script>
+</body>
+</html>
