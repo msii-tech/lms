@@ -44,12 +44,22 @@ Aplikasi ini berjalan sebagai situs statis (GitHub Pages). Semua data disimpan d
 - Jika dua orang menyimpan hampir bersamaan, aplikasi menggabungkan perubahan secara otomatis.
 - Materi tampil sesuai jenisnya: PDF di penampil, HTML interaktif di bingkai terisolasi, gambar, video/audio dengan kontrol putar.
 
-## Kuis interaktif (CSV) dan penyimpanan skor
-1. Guru membuka menu **Kuis**, isi judul, lalu unggah `contoh/kuis-interaktif.html` sebagai **berkas soal**.
-2. Siswa menekan **Buka berkas**, mengunggah file soal `.csv` (template: `contoh/template-kuis.csv`), lalu mengerjakan kuis.
-3. Di akhir kuis, skor, jumlah benar/salah, dan ringkasan per kategori otomatis tersimpan ke `data/db.json` (tampil di menu **Nilai** siswa dan **Penilaian** guru). Syarat: siswa login dan token GitHub terisi di perangkatnya.
-4. Format kolom CSV: `kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan`. Baris berawalan `#` diabaikan.
-5. Guru yang membuka kuis hanya melihat pratinjau, skornya tidak disimpan.
+## Kuis interaktif dari paket CSV (setup oleh guru)
+**Guru (sekali setup per kuis):**
+1. Menu **Kuis** → isi judul → pilih file **paket soal `.csv`** → **Simpan paket soal**.
+   Template: tombol **⬇ Template CSV** di form, atau `contoh/template-kuis.csv`.
+2. Aplikasi memeriksa CSV, lalu menyimpan ke folder `uploads/`:
+   - file `.csv` (paket soal asli, bisa diunduh lagi lewat tombol **📄 CSV**), dan
+   - file `.html` kuis interaktif yang sudah memuat soalnya.
+3. Data kuis (judul, jumlah soal, kategori, lokasi berkas) dicatat di `data/db.json`.
+
+**Siswa:** menu **Kuis** → pilih kuis → **▶ Kerjakan**. Soal langsung siap, tanpa mengunggah apa pun.
+Skor, jumlah benar/salah, dan ringkasan per kategori otomatis tersimpan ke `data/db.json`
+(tampil di menu **Nilai** siswa dan **Penilaian** guru). Syarat: siswa login dan token GitHub terisi di perangkatnya.
+Guru yang membuka kuis hanya melihat pratinjau, skornya tidak disimpan.
+
+Format kolom CSV: `kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan` (baris berawalan `#` diabaikan).
+Untuk mengganti soal: hapus kuis lalu buat ulang dengan CSV baru (berkas lama tetap ada di `uploads/` dan bisa dihapus manual dari GitHub).
 
 ## Batas dan keamanan (penting)
 - **Repo publik berarti `data/db.json` dan semua berkas di `uploads/` dapat dibaca siapa saja yang tahu alamatnya.** Sandi disimpan sebagai hash PBKDF2 bersalt, bukan teks asli, tetapi jangan unggah materi rahasia atau data pribadi siswa.
