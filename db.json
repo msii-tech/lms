@@ -1,0 +1,103 @@
+{
+ "users": [
+  {
+   "id": 1,
+   "n": "Admin Sekolah",
+   "u": "admin",
+   "r": "admin",
+   "on": 1,
+   "sl": "190065a61791bb58",
+   "h": "172677e0f4879c4df257ec015ad7b535c0bf267f4520ee0b9b14c955b40bed4d"
+  },
+  {
+   "id": 2,
+   "n": "Bu Sari (Guru)",
+   "u": "guru",
+   "r": "guru",
+   "on": 1,
+   "sl": "fc98886a6280b36b",
+   "h": "ab11fff5cf06e6798cfa66e24e51e7372812024396e78e6e3414f92bb297c334"
+  },
+  {
+   "id": 3,
+   "n": "Raka Pratama",
+   "u": "siswa",
+   "r": "siswa",
+   "on": 1,
+   "sl": "cc465bb935151a7f",
+   "h": "115056b1528f9dbddd210bcf9cbd0a4a5a8ce4f531dffbf414d145f61366d4d7",
+   "k": "X-A"
+  }
+ ],
+ "kelas": [
+  {
+   "id": 1,
+   "n": "X-A",
+   "mp": "Informatika"
+  },
+  {
+   "id": 2,
+   "n": "X-B",
+   "mp": "Matematika"
+  }
+ ],
+ "materi": [
+  {
+   "id": 1,
+   "t": "Pengenalan Jaringan Komputer",
+   "ty": "bacaan",
+   "mp": "Informatika",
+   "b": "Jaringan komputer adalah kumpulan perangkat yang saling terhubung untuk berbagi data dan sumber daya. Contoh: LAN, MAN, WAN."
+  },
+  {
+   "id": 2,
+   "t": "Video: Cara Kerja Internet",
+   "ty": "video",
+   "mp": "Informatika",
+   "b": "Simulasi video pembelajaran tentang perjalanan paket data."
+  }
+ ],
+ "kuis": [
+  {
+   "id": 1,
+   "t": "Kuis Dasar Jaringan",
+   "q": [
+    {
+     "s": "Perangkat penghubung antar jaringan disebut…",
+     "o": [
+      "Router",
+      "Monitor",
+      "Mouse"
+     ],
+     "a": 0
+    },
+    {
+     "s": "Topologi yang memakai satu titik pusat adalah…",
+     "o": [
+      "Bus",
+      "Star",
+      "Ring"
+     ],
+     "a": 1
+    }
+   ]
+  }
+ ],
+ "tugas": [
+  {
+   "id": 1,
+   "t": "Gambar Topologi Jaringan Sekolah",
+   "d": "Buat sketsa topologi lab komputer lalu tulis penjelasan singkat."
+  }
+ ],
+ "sub": [],
+ "nilai": [],
+ "done": [],
+ "chat": [
+  {
+   "u": "Bu Sari (Guru)",
+   "t": "Selamat datang di grup modul! Silakan bertanya di sini.",
+   "d": 1
+  }
+ ]
+}
