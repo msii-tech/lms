@@ -44,6 +44,13 @@ Aplikasi ini berjalan sebagai situs statis (GitHub Pages). Semua data disimpan d
 - Jika dua orang menyimpan hampir bersamaan, aplikasi menggabungkan perubahan secara otomatis.
 - Materi tampil sesuai jenisnya: PDF di penampil, HTML interaktif di bingkai terisolasi, gambar, video/audio dengan kontrol putar.
 
+## Kuis interaktif (CSV) dan penyimpanan skor
+1. Guru membuka menu **Kuis**, isi judul, lalu unggah `contoh/kuis-interaktif.html` sebagai **berkas soal**.
+2. Siswa menekan **Buka berkas**, mengunggah file soal `.csv` (template: `contoh/template-kuis.csv`), lalu mengerjakan kuis.
+3. Di akhir kuis, skor, jumlah benar/salah, dan ringkasan per kategori otomatis tersimpan ke `data/db.json` (tampil di menu **Nilai** siswa dan **Penilaian** guru). Syarat: siswa login dan token GitHub terisi di perangkatnya.
+4. Format kolom CSV: `kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan`. Baris berawalan `#` diabaikan.
+5. Guru yang membuka kuis hanya melihat pratinjau, skornya tidak disimpan.
+
 ## Batas dan keamanan (penting)
 - **Repo publik berarti `data/db.json` dan semua berkas di `uploads/` dapat dibaca siapa saja yang tahu alamatnya.** Sandi disimpan sebagai hash PBKDF2 bersalt, bukan teks asli, tetapi jangan unggah materi rahasia atau data pribadi siswa.
 - Token memberi akses tulis ke repo. Siapa pun yang memegangnya secara teknis bisa mengubah data. Cocok untuk kelas/sekolah kecil, bukan untuk data sensitif.
