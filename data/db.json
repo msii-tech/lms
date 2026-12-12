@@ -55,6 +55,20 @@
    "ty": "video",
    "mp": "Informatika",
    "b": "Simulasi video pembelajaran tentang perjalanan paket data."
+  },
+  {
+   "id": 179708266662836,
+   "t": "CONTOH GAMBAR LOGO",
+   "ty": "visual",
+   "mp": "Informatika",
+   "b": "INI GAMBAR LOGO SMK BISA",
+   "f": {
+    "id": "f1797082664089qahd",
+    "n": "smk.png",
+    "t": "image/png",
+    "s": 172049,
+    "p": "uploads/f1797082664089qahd-smk.png"
+   }
   }
  ],
  "kuis": [
