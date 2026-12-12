@@ -107,6 +107,32 @@
     "Matematika",
     "Web"
    ]
+  },
+  {
+   "id": 179709118382209,
+   "t": "KUIS 4",
+   "q": [],
+   "f": {
+    "id": "f17970911731232vu1",
+    "n": "kuis-kuis-4.html",
+    "t": "text/html",
+    "s": 31825,
+    "p": "uploads/f17970911731232vu1-kuis-kuis-4.html"
+   },
+   "csv": {
+    "id": "f1797091176408jkuk",
+    "n": "template-kuis.csv",
+    "t": "text/csv",
+    "s": 1088,
+    "p": "uploads/f1797091176408jkuk-template-kuis.csv"
+   },
+   "n": 7,
+   "cats": [
+    "Matematika",
+    "Sejarah",
+    "Perangkat Keras",
+    "Web"
+   ]
   }
  ],
  "tugas": [
