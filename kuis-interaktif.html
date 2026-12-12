@@ -45,7 +45,7 @@ body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
       <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">
         <span class="bg-gradient-to-r from-indigo-300 via-sky-300 to-fuchsia-300 bg-clip-text text-transparent">Kuis Interaktif</span>
       </h1>
-      <p class="mx-auto mt-3 max-w-xl text-slate-300">Unggah soal dalam format <b class="text-white">.csv</b>, jawab, dan dapatkan nilai serta pembahasan secara langsung.</p>
+      <p id="sub" class="mx-auto mt-3 max-w-xl text-slate-300">Unggah soal dalam format <b class="text-white">.csv</b>, jawab, dan dapatkan nilai serta pembahasan secara langsung.</p>
     </div>
 
     <div class="glass rounded-3xl p-5 sm:p-8">
@@ -75,13 +75,13 @@ body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
         </details>
       </div>
 
-      <div class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div id="tpl-row" class="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button id="btn-tpl" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-5 py-3 font-semibold transition hover:-translate-y-0.5 hover:bg-white/20 active:scale-95">⬇ Download Template CSV</button>
         <p class="text-center text-xs text-slate-400 sm:text-right">Template berisi contoh soal Pilihan Ganda &amp; Isian Singkat.</p>
       </div>
     </div>
 
-    <details class="glass mt-5 rounded-2xl p-5 text-sm text-slate-300">
+    <details id="guide" class="glass mt-5 rounded-2xl p-5 text-sm text-slate-300">
       <summary class="cursor-pointer font-bold text-white">📋 Panduan format kolom CSV</summary>
       <p class="mt-3 break-all rounded-lg bg-black/30 p-3 font-mono text-xs text-indigo-200">kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan</p>
       <div class="mt-3 overflow-x-auto"><table class="w-full min-w-[480px] text-left text-xs">
@@ -158,6 +158,7 @@ body{font-family:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PRELOAD=null; // diisi otomatis oleh aplikasi MSII TECH (paket soal dari guru)
 const KKM=70; // batas kelulusan (%)
 /*PARSE-START*/
 const COLS=['kategori','tipe','pertanyaan','opsi_a','opsi_b','opsi_c','opsi_d','kunci','pembahasan'];
@@ -256,11 +257,14 @@ async function readFile(file){
   }catch(e){return showErr('File tidak dapat dibaca.')}
   const r=loadQuestions(text);
   if(r.error)return showErr(r.error);
-  Q=r.qs;fileName=file.name;
+  applyLoaded(r,file.name);
+}
+function applyLoaded(r,name){
+  Q=r.qs;fileName=name;
   const cs={};Q.forEach(q=>cs[q.cat]=(cs[q.cat]||0)+1);
   $('#l-cats').innerHTML=Object.entries(cs).map(([k,v])=>`<span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold">🏷 ${esc(k)} · ${v}</span>`).join('');
   const pg=Q.filter(x=>x.type==='pilgan').length;
-  $('#l-name').textContent=file.name;
+  $('#l-name').textContent=name;
   $('#l-sum').textContent=`${Q.length} soal siap · ${pg} pilihan ganda · ${Q.length-pg} isian singkat`;
   const w=$('#warn');w.hidden=!r.warn.length;
   if(r.warn.length){w.querySelector('summary').textContent=`⚠ ${r.warn.length} baris dilewati (klik untuk melihat)`;$('#warn-list').innerHTML=r.warn.map(x=>`<li>${esc(x)}</li>`).join('')}
@@ -391,6 +395,17 @@ window.addEventListener('message',e=>{
 $('#btn-retry').onclick=startQuiz;
 $('#btn-new').onclick=()=>{Q=[];$('#loaded').hidden=true;$('#err').hidden=true;show('s-start')};
 $('#btn-start').onclick=startQuiz;
+// ---------- Mode paket soal siap pakai (disiapkan guru) ----------
+if(PRELOAD){
+  const r=loadQuestions(PRELOAD.csv);
+  if(r.error){showErr(r.error)}
+  else{
+    ['drop','tpl-row','guide','btn-new'].forEach(i=>$('#'+i).style.display='none');
+    $('#sub').textContent='Paket soal sudah disiapkan oleh guru. Tekan Mulai Kuis, lalu jawab setiap soal.';
+    applyLoaded(r,PRELOAD.t||PRELOAD.n||'Paket soal');
+    $('#loaded').querySelector('p').textContent='Paket soal siap';
+  }
+}
 </script>
 </body>
 </html>
