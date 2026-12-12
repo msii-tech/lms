@@ -133,6 +133,32 @@
     "Perangkat Keras",
     "Web"
    ]
+  },
+  {
+   "id": 179709118937838,
+   "t": "KUIS 4",
+   "q": [],
+   "f": {
+    "id": "f1797091183760g1ob",
+    "n": "kuis-kuis-4.html",
+    "t": "text/html",
+    "s": 31825,
+    "p": "uploads/f1797091183760g1ob-kuis-kuis-4.html"
+   },
+   "csv": {
+    "id": "f1797091186921g3b4",
+    "n": "template-kuis.csv",
+    "t": "text/csv",
+    "s": 1088,
+    "p": "uploads/f1797091186921g3b4-template-kuis.csv"
+   },
+   "n": 7,
+   "cats": [
+    "Matematika",
+    "Sejarah",
+    "Perangkat Keras",
+    "Web"
+   ]
   }
  ],
  "tugas": [
