@@ -1,0 +1,11 @@
+﻿kategori,tipe,pertanyaan,opsi_a,opsi_b,opsi_c,opsi_d,kunci,pembahasan
+# PETUNJUK: baris berawalan tanda # adalah catatan dan akan diabaikan (boleh dihapus). Baris 1 (header) jangan diubah.,,,,,,,,
+"# kategori = kelompok soal (bebas, mis. Jaringan). tipe = pilgan atau isian.",,,,,,,,
+"# pilgan: isi opsi_a sampai opsi_d, kunci = huruf A/B/C/D. isian: kosongkan opsi, kunci = jawaban (alternatif dipisah tanda |).",,,,,,,,
+Jaringan,pilgan,"Perangkat yang menghubungkan beberapa jaringan berbeda, misalnya LAN dan internet, disebut...",Switch,Router,Hub,Repeater,B,Router meneruskan paket data antar jaringan berdasarkan alamat IP.
+Jaringan,pilgan,Topologi jaringan yang memakai satu titik pusat adalah...,Bus,Ring,Star,Mesh,C,"Pada topologi Star, semua perangkat terhubung ke satu pusat (switch/hub)."
+Jaringan,isian,"Protokol untuk mengirim email, disingkat 4 huruf, adalah...",,,,,SMTP,SMTP (Simple Mail Transfer Protocol) dipakai untuk mengirim email antar server.
+Perangkat Keras,pilgan,Manakah yang termasuk perangkat output?,Keyboard,Monitor,Mouse,Scanner,B,"Monitor menampilkan hasil pengolahan data, sehingga termasuk perangkat output."
+Matematika,pilgan,Berapa hasil dari 7 + 8 x 2?,30,22,23,16,C,"Perkalian dikerjakan lebih dulu: 8 x 2 = 16, lalu 7 + 16 = 23."
+Matematika,isian,Hasil dari 12 x 12 adalah...,,,,,144,12 x 12 = 144.
+Web,isian,Bahasa markup untuk membuat struktur halaman web disingkat...,,,,,HTML|HTML5,HTML (HyperText Markup Language) dipakai untuk menyusun struktur halaman web.
