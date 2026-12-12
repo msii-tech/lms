@@ -105,6 +105,32 @@
     "s": 30644,
     "p": "uploads/f1797089907146vwvl-kuis-interaktif.html"
    }
+  },
+  {
+   "id": 179708998235430,
+   "t": "LATIHAN 3",
+   "q": [],
+   "f": {
+    "id": "f17970899763437lmz",
+    "n": "kuis-latihan-3.html",
+    "t": "text/html",
+    "s": 32237,
+    "p": "uploads/f17970899763437lmz-kuis-latihan-3.html"
+   },
+   "csv": {
+    "id": "f1797089979993l5xe",
+    "n": "template-kuis.csv",
+    "t": "text/csv",
+    "s": 1516,
+    "p": "uploads/f1797089979993l5xe-template-kuis.csv"
+   },
+   "n": 7,
+   "cats": [
+    "Jaringan",
+    "Perangkat Keras",
+    "Matematika",
+    "Web"
+   ]
   }
  ],
  "tugas": [
