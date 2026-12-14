@@ -53,12 +53,36 @@
     "i": "savCQv9jbm0wB4Ue",
     "c": "pkO+qPs7RK9py21G5vuaDT1fl95JMpAh+z12mQ0RC1KbNWCJfd/SMgjJ6JN0JaHBmrLbutOB0fCE9rlapK+/niFdfenKpf420PMDTYHzOfawfuQjsRNc4ntf1LyykCkYBHgillgwFd2xveTMkQ=="
    }
+  },
+  {
+   "id": 179722222472070,
+   "n": "dua",
+   "u": "dua",
+   "r": "siswa",
+   "on": 1,
+   "k": "",
+   "sl": "ff14212cfb4bbac2",
+   "h": "1b4ab9647004685df4fc81fbb538dfa81140b6e84aa0ce626e61f65a13b585c7",
+   "fids": [
+    179722220223021
+   ],
+   "tk": {
+    "s": "3UwMbqPp51f8w+OUXGKmDQ==",
+    "i": "6D5rbFVtQG/ZEPXz",
+    "c": "8VSRVnkJ19pTRcTK7Vh2AUAPWMBgk5YL7zJv+xwn1t6W1y3U6H9u1DPvYMJIRD5AaLoVm8Ickp6qCtdBidFdNKsJ77qyaiScj5llPZqTDlJrwIxzE6R7Dn9UY0WgRovtXVUOCCRr+B03UzePlA=="
+   }
   }
  ],
  "kelas": [
   {
    "id": 179722130413673,
    "n": "XI RPL KIK",
+   "by": 2,
+   "bn": "Bu Sari (Guru)"
+  },
+  {
+   "id": 179722220223021,
+   "n": "XI RPL",
    "by": 2,
    "bn": "Bu Sari (Guru)"
   }
