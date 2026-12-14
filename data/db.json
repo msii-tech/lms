@@ -35,6 +35,24 @@
    "fids": [
     179722130413673
    ]
+  },
+  {
+   "id": 179722218201576,
+   "n": "satu",
+   "u": "satu",
+   "r": "siswa",
+   "on": 1,
+   "k": "",
+   "sl": "f41dd2147d639298",
+   "h": "5df875698a08370ec76cb067445ae439dc8a3546851b7acd4fc3e8a8099bfc75",
+   "fids": [
+    179722130413673
+   ],
+   "tk": {
+    "s": "mXc8+hjzb4tMpVqcdJ+usA==",
+    "i": "savCQv9jbm0wB4Ue",
+    "c": "pkO+qPs7RK9py21G5vuaDT1fl95JMpAh+z12mQ0RC1KbNWCJfd/SMgjJ6JN0JaHBmrLbutOB0fCE9rlapK+/niFdfenKpf420PMDTYHzOfawfuQjsRNc4ntf1LyykCkYBHgillgwFd2xveTMkQ=="
+   }
   }
  ],
  "kelas": [
