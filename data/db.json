@@ -32,19 +32,22 @@
    "sl": "cc465bb935151a7f",
    "h": "115056b1528f9dbddd210bcf9cbd0a4a5a8ce4f531dffbf414d145f61366d4d7",
    "k": "X-A",
-   "fids": []
+   "fids": [
+    179722130413673
+   ]
   }
  ],
  "kelas": [
   {
-   "id": 1,
-   "n": "X RPL",
-   "mp": "Informatika"
-  },
-  {
    "id": 2,
    "n": "XI RPL KK",
    "mp": "Matematika"
+  },
+  {
+   "id": 179722130413673,
+   "n": "XI RPL KIK",
+   "by": 2,
+   "bn": "Bu Sari (Guru)"
   }
  ],
  "materi": [
